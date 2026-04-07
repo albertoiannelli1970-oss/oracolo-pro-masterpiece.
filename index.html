@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;900&display=swap" rel="stylesheet">
+    <style>
+        /* DESIGN MASTERPIECE v4.0 - CINEMA NOIR & EMERALD */
+        :root { --brand: #1e855e; --brand-glow: rgba(30,133,94,0.4); --bg: #050505; --card-bg: #11131a; --text: #f8f9fa; }
+        body { background: var(--bg); color: var(--text); font-family: 'Outfit', sans-serif; margin: 0; padding: 20px; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+        .container { max-width: 1250px; margin: 0 auto; }
+        header { border-bottom: 2px solid #222; padding-bottom: 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .status-dot { color: #00d2ff; font-weight: bold; font-size: 0.75rem; letter-spacing: 1px; }
+        
+        .nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px; margin-bottom: 30px; }
+        .nav-btn { padding: 12px; background: #1a1c26; border: none; border-radius: 10px; color: #718096; font-weight: bold; cursor: pointer; text-align: center; font-size: 0.65rem; transition: 0.2s; border: 1px solid transparent; }
+        .nav-btn.active { background: var(--brand); color: white; border-color: var(--brand); box-shadow: 0 0 15px var(--brand-glow); }
+
+        .view { display: none; }
+        .view.active { display: block; animation: fadeIn 0.5s; }
+        
+        /* HOMEPAGE CINEMA v4.0 (Masterpiece) */
+        #v-home {
+            position: fixed; inset: 0; background: #050505; z-index: 10000;
+            display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
+            padding: 40px; box-sizing: border-box; transition: 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .master-logo-box {
+            width: clamp(250px, 50vh, 450px); height: clamp(250px, 50vh, 450px);
+            display: flex; align-items: center; justify-content: center;
+            filter: drop-shadow(0 0 40px rgba(30,133,94,0.2));
+            animation: heroFloat 6s infinite ease-in-out;
+        }
+        @keyframes heroFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        .master-brand { text-align: center; }
+        .master-title { font-size: clamp(2rem, 10vw, 4rem); font-weight: 900; letter-spacing: 20px; color: var(--brand); text-shadow: 0 0 50px var(--brand-glow); margin: 0; line-height: 1; }
+        .master-tag { font-size: clamp(0.7rem, 3vw, 1rem); color: #718096; letter-spacing: 10px; text-transform: uppercase; margin-top: 15px; font-weight: 300; }
+
+        .btn-master { 
+            background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.1); 
+            color: #fff; padding: 22px 70px; border-radius: 10px; 
+            cursor: pointer; font-weight: 600; font-size: 0.9rem; letter-spacing: 5px;
+            backdrop-filter: blur(30px); transition: 0.6s; text-transform: uppercase;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+        }
+        .btn-master:hover { background: var(--brand); border-color: var(--brand); box-shadow: 0 0 50px var(--brand-glow); transform: scale(1.05); }
+
+        /* CHOICE CARDS */
+        #v-choice, #v-setup {
+            position: fixed; inset: 0; background: #0d0e12; z-index: 10001;
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+            animation: fadeIn 0.8s forwards;
+        }
+        .choice-container { display: flex; gap: 30px; margin-top: 50px; }
+        .card-choice {
+            background: rgba(26,28,38,0.8); border: 2px solid #222; padding: 40px; border-radius: 20px;
+            width: 300px; text-align: center; cursor: pointer; transition: 0.3s;
+        }
+        .card-choice:hover { border-color: var(--brand); box-shadow: 0 0 30px var(--brand-glow); transform: translateY(-5px); }
+        .card-choice i { font-size: 3rem; color: var(--brand); margin-bottom: 20px; display: block; }
+
+        /* SETUP COCKPIT v4.0 */
+        .setup-form { 
+            width: 100%; max-width: 550px; background: rgba(17, 19, 26, 0.9); 
+            padding: 50px; border-radius: 40px; border: 1px solid rgba(255,255,255,0.05); 
+            backdrop-filter: blur(30px); box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            max-height: 90vh; overflow-y: auto;
+        }
+        .setup-header { text-align: center; margin-bottom: 40px; }
+        .setup-section-title { 
+            font-size: 0.65rem; color: var(--brand); text-transform: uppercase; 
+            letter-spacing: 4px; margin: 30px 0 15px; border-bottom: 1px solid rgba(30,133,94,0.2);
+            padding-bottom: 5px; font-weight: 700;
+        }
+        .input-master {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px; color: white; padding: 15px 20px; font-size: 0.9rem;
+            width: 100%; box-sizing: border-box; transition: 0.3s; margin-bottom: 15px;
+            font-family: inherit;
+        }
+        .input-master:focus { border-color: var(--brand); background: rgba(30,133,94,0.05); outline: none; box-shadow: 0 0 15px var(--brand-glow); }
+        .logo-jewel {
+            width: 120px; height: 120px; border-radius: 35% 65% 70% 30% / 30% 40% 60% 70%;
+            background: linear-gradient(45deg, #1e855e, #0d0e12); 
+            margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;
+            border: 2px solid var(--brand); animation: jewelShape 8s infinite ease-in-out;
+            cursor: pointer; overflow: hidden; position: relative;
+        }
+        @keyframes jewelShape { 
+            0%, 100% { border-radius: 35% 65% 70% 30% / 30% 40% 60% 70%; }
+            50% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+        
+        /* SUBSCRIPTION Tiers */
+        .sub-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; width: 90%; max-width: 1100px; margin-top: 30px; }
+        .sub-card { 
+            background: #1a1c26; border: 2px solid #222; padding: 25px; border-radius: 20px; 
+            text-align: center; transition: 0.3s; position: relative; overflow: hidden;
+        }
+        .sub-card.active { border-color: var(--brand); box-shadow: 0 0 30px var(--brand-glow); }
+        .sub-card h3 { margin: 10px 0; font-size: 1.4rem; }
+        .sub-card .price { font-size: 2rem; font-weight: bold; margin: 15px 0; }
+        .sub-card ul { text-align: left; font-size: 0.75rem; color: #a0aec0; margin: 20px 0; padding-left: 20px; }
+        .sub-badge { position: absolute; top: 15px; right: -30px; background: var(--brand); color: white; padding: 5px 35px; transform: rotate(45deg); font-size: 0.6rem; font-weight: bold; }
+
+        /* PRIVACY MODAL */
+        #v-privacy { 
+            position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 10002;
+            display: none; align-items: center; justify-content: center; backdrop-filter: blur(5px);
+        }
+        .privacy-box { width: 600px; background: #161822; padding: 40px; border-radius: 20px; border: 1px solid #333; color: #a0aec0; font-size: 0.8rem; line-height: 1.6; }
+
+        /* CONSOLIDATED EXTERNAL STYLES */
+        :root { --bg-doctor: #1a1c23; --bg-card: #252833; --accent-blue: #007bff; --accent-blue-glow: rgba(0, 123, 255, 0.2); --accent-red: #ff4d4d; --accent-green: #28a745; --text-primary: #f8f9fa; --text-secondary: #a0aec0; --border-color: rgba(255, 255, 255, 0.1); --font-main: 'Outfit', system-ui, -apple-system, sans-serif; }
+        .diagnostic-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; }
+        .card-title { color: var(--text-secondary); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem; }
+        .vital-sign { grid-column: span 4; }
+        .vital-value { font-size: 2.5rem; font-weight: 800; margin: 0.5rem 0; }
+        .vital-status { font-size: 0.875rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 2rem; display: inline-block; }
+        .status-ok { background: rgba(40, 167, 69, 0.1); color: var(--accent-green); }
+        .status-danger { background: rgba(255, 77, 77, 0.1); color: var(--accent-red); }
+        .importer-section { grid-column: span 12; border: 2px dashed var(--border-color); background: rgba(0, 123, 255, 0.02); text-align: center; padding: 3rem; border-radius: 1.5rem; cursor: pointer; transition: all 0.2s; }
+        .importer-section:hover { border-color: var(--accent-blue); background: rgba(0, 123, 255, 0.05); }
+        .prescription-card { grid-column: span 8; background: linear-gradient(145deg, rgba(0, 123, 255, 0.1), transparent); border-left: 4px solid var(--accent-blue); }
+        .manual-panel { grid-column: span 4; }
+        .tabs-nav { display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
+        .tab-btn { background: none; border: none; color: var(--text-secondary); padding: 0.5rem 1rem; cursor: pointer; font-weight: 600; border-radius: 0.5rem; transition: all 0.2s; }
+        .tab-btn.active { background: var(--accent-blue-glow); color: var(--accent-blue); }
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+        .data-table th { text-align: left; color: var(--text-secondary); font-size: 0.75rem; text-transform: uppercase; padding: 1rem; border-bottom: 1px solid var(--border-color); }
+        .data-table td { padding: 1rem; border-bottom: 1px solid var(--border-color); font-size: 0.875rem; }
+        .module-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .module-form .full-width { grid-column: span 2; }
+    </style>
+</head>
+<body>
+    <!-- 0. HOMEPAGE THE MASTERPIECE (v4.0) -->
+    <div id="v-home">
+        <div class="master-logo-box">
+            <!-- LOGO v8.0 DIAMOND HEART (Restored Beauty) -->
+            <svg viewBox="0 0 300 300" style="width:100%; height:100%;">
+                <defs>
+                    <linearGradient id="g-gold-master" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#f9f295;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#d4af37;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#b8860b;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="g-emerald-master" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#1e855e;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#0d0e12;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="g-silver-line" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#a0aec0;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ffffff;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <!-- Emerald Hexagon (Deep Bevel) -->
+                <path d="M150 10 L280 80 V220 L150 290 L20 220 V80 Z" fill="url(#g-emerald-master)" stroke="#333" stroke-width="1" />
+                <path d="M150 20 L265 85 V215 L150 280 L35 215 V85 Z" fill="none" stroke="url(#g-gold-master)" stroke-width="6" opacity="0.9" />
+                
+                <!-- The Golden Column (Foundational Law) -->
+                <rect x="135" y="110" width="30" height="110" fill="url(#g-gold-master)" rx="2"/>
+                <path d="M120 110 H180 L185 100 H115 Z" fill="url(#g-gold-master)" />
+                <path d="M115 220 H185 L190 235 H110 Z" fill="url(#g-gold-master)" />
+                
+                <!-- The Silver Stethoscope (The Return of Diagnosis) -->
+                <path d="M110 130 C90 130 80 150 80 180 C80 210 100 230 150 230 C200 230 220 210 220 180" fill="none" stroke="url(#g-silver-line)" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+                <circle cx="220" cy="180" r="12" fill="url(#g-silver-line)" />
+                <circle cx="220" cy="180" r="5" fill="#0d0e12" />
+                
+                <!-- Victory Chart -->
+                <rect x="125" y="180" width="8" height="30" fill="white" opacity="0.4"/>
+                <rect x="145" y="160" width="8" height="50" fill="white" opacity="0.6"/>
+                <rect x="165" y="140" width="8" height="70" fill="white" opacity="0.8"/>
+            </svg>
+        </div>
+
+        <div class="master-brand">
+            <h1 class="master-title">L'ORACOLO PRO</h1>
+            <div class="master-tag">IL DOTTORE D'IMPRESA</div>
+        </div>
+
+        <button class="btn-master" onclick="enterApp()">ENTRA NELL'UNITÀ DIAGNOSTICA</button>
+
+        <div style="display:flex; align-items:center; gap:10px; opacity:0.3;">
+            <div style="width:50px; height:1px; background:#fff;"></div>
+            <span style="font-size:0.6rem; letter-spacing:4px;">PRO_BUYER_READY v2026.FINAL</span>
+            <div style="width:50px; height:1px; background:#fff;"></div>
+        </div>
+    </div>
+
+    <!-- 0bis. SCELTA TIPOLOGIA (ADAPTIVE) -->
+    <div id="v-choice">
+        <h1 style="color:white; font-size:1.8rem; margin-bottom:10px;">IDENTIFICAZIONE UTENTE</h1>
+        <p style="color:#718096; font-size:0.8rem;">Benvenuto nell'élite. Seleziona la tua tipologia fiscale.</p>
+        <div class="choice-container">
+            <div class="card-choice" onclick="selectUType('biz')">
+                <span style="font-size:3rem; margin-bottom:15px; display:block;">🏢</span>
+                <h3 style="color:var(--brand); margin:0;">AZIENDA / P.IVA</h3>
+                <p style="font-size:0.7rem; color:#a0aec0; margin-top:10px;">Controllo flussi, fatturazione e diagnosi aziendale.</p>
+            </div>
+            <div class="card-choice" onclick="selectUType('priv')">
+                <span style="font-size:3rem; margin-bottom:15px; display:block;">👤</span>
+                <h3 style="color:#00d2ff; margin:0;">PRIVATO</h3>
+                <p style="font-size:0.7rem; color:#a0aec0; margin-top:10px;">Gestione bilancio personale e documenti fiscali privati.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 0tris. FORM DI CONFIGURAZIONE (SETUP v4.0) -->
+    <div id="v-setup">
+        <div class="setup-form no-scrollbar">
+            <div class="setup-header">
+                <div class="master-tag" style="margin-bottom:10px;">Inizializzazione</div>
+                <h2 style="color:#fff; font-size:1.8rem; font-weight:900; letter-spacing:8px; margin:0;">CABINA REGIA</h2>
+            </div>
+            
+            <!-- Logo Uploader Jewel -->
+            <div style="text-align:center;">
+                <div class="logo-jewel" onclick="document.getElementById('logo-in').click()">
+                    <div id="logo-preview" style="color:#fff; opacity:0.5; font-size:0.7rem; font-weight:700;">LOGO</div>
+                </div>
+                <input type="file" id="logo-in" style="display:none" accept="image/*" onchange="handleLogo(this)">
+                <span style="color:#718096; font-size:0.6rem; letter-spacing:2px; text-transform:uppercase;">Identità Visiva Aziendale</span>
+            </div>
+
+            <div class="setup-section-title">Anagrafica Creator</div>
+            <div id="setup-fields-personal">
+                <input class="input-master" id="setup-name" placeholder="Nome">
+                <input class="input-master" id="setup-surname" placeholder="Cognome">
+                <input class="input-master" id="setup-phone" placeholder="Cellulare" type="tel">
+                <input class="input-master" id="setup-email" placeholder="Email" type="email">
+            </div>
+
+            <div class="setup-section-title">Dati Fiscali Holding</div>
+            <div id="setup-fields-biz">
+                <input class="input-master" id="setup-bizname" placeholder="Ragione Sociale Azienda">
+                <input class="input-master" id="setup-piva" placeholder="Partita IVA">
+                <input class="input-master" id="setup-sdi" placeholder="Codice SDI / PEC">
+                <input class="input-master" id="setup-address" placeholder="Sede Legale">
+            </div>
+            
+            <div style="margin-top:40px; padding:25px; background:rgba(30,133,94,0.05); border-radius:20px; border:1px solid rgba(30,133,94,0.2);">
+                <label style="font-size:0.7rem; color:#f8f9fa; cursor:pointer; display:flex; gap:15px; align-items:flex-start; line-height:1.5;">
+                    <input type="checkbox" id="privacy-check" style="width:18px; height:18px; accent-color:var(--brand); cursor:pointer; margin-top:2px;">
+                    <span>Accetto l'Informativa Privacy e Termini d'Uso (GDPR Compliant). Dichiaro che i miei dati fiscali sono protetti localmente.</span>
+                </label>
+                <div style="margin-top:20px; display:flex; gap:10px;">
+                    <button class="btn-small" style="background:rgba(255,255,255,0.05); color:#fff; flex:1; padding:10px;" onclick="showPrivacy(true)">LEGGI PRIVACY</button>
+                    <button class="btn-small" style="background:rgba(30,133,94,0.2); border:1px solid var(--brand); color:white; flex:1; padding:10px;" onclick="downloadPrivacy()">SCARICA PDF</button>
+                </div>
+            </div>
+
+            <button class="btn-enter" style="width:100%; margin-top:30px; padding:20px;" onclick="finalizeSetupMaster()">PROSEGUI ALLA SCELTA PIANO</button>
+        </div>
+    </div>
+
+    <!-- 0quad. SCELTA ABBONAMENTO (SUBSCRIPTION) -->
+    <!-- PIN SECURITY OVERLAY -->
+    <div id="v-pin" style="position:fixed; inset:0; background:#0d0e12; z-index:20000; display:none; flex-direction:column; align-items:center; justify-content:center; animation:fadeIn 0.5s;">
+        <div class="home-logo" style="width:100px; height:100px;">
+            <svg viewBox="0 0 100 100" style="width:40px; height:40px;">
+                <path d="M50 20 V80 M20 50 H80" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <h2 style="color:var(--brand); margin-bottom:30px; letter-spacing:3px;">INSERIRE PIN DI SICUREZZA</h2>
+        <div id="pin-display" style="display:flex; gap:10px; margin-bottom:30px;">
+            <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+        </div>
+        <div class="pin-pad">
+            <button onclick="pressPin(1)">1</button><button onclick="pressPin(2)">2</button><button onclick="pressPin(3)">3</button>
+            <button onclick="pressPin(4)">4</button><button onclick="pressPin(5)">5</button><button onclick="pressPin(6)">6</button>
+            <button onclick="pressPin(7)">7</button><button onclick="pressPin(8)">8</button><button onclick="pressPin(9)">9</button>
+            <button class="btn-red" onclick="resetTotal()">RESET</button><button onclick="pressPin(0)">0</button><button class="btn-blue" onclick="clearPin()">C</button>
+        </div>
+        <div style="margin-top:20px; color:#a0aec0; font-size:0.7rem; display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" id="skip-pin-check" style="width:16px; height:16px; cursor:pointer;">
+            <label for="skip-pin-check" style="cursor:pointer;">RICORDAMI (CREATOR MODE)</label>
+        </div>
+    </div>
+    <div id="v-subscription" style="position:fixed; inset:0; background:#0d0e12; z-index:10001; display:none; flex-direction:column; align-items:center; justify-content:center; animation:fadeIn 0.8s;">
+        <h1 style="color:white; margin:0;">SELEZIONA IL TUO PIANO DI POTERE</h1>
+        <p style="color:#718096; font-size:0.8rem; margin-top:5px;">Sinergia di Diagnostica e Crescita Fiscale.</p>
+        
+        <div class="sub-cards">
+            <!-- BRONZE -->
+            <div class="sub-card">
+                <div class="sub-badge">POPULAR</div>
+                <h3>BRONZE PRO</h3>
+                <div class="price">0€ <small style="font-size:0.8rem; color:#666;">/30gg Trial</small></div>
+                <ul>
+                    <li>Diagnosi KPI Avanzata</li>
+                    <li>Sincronizzazione Rubrica VIP</li>
+                    <li>Gestore Menu & Allergeni</li>
+                    <li>Accoglienza Smeraldo</li>
+                </ul>
+                <button class="btn-action btn-blue" onclick="selectPlan('Bronze')">PROVA GRATIS</button>
+            </div>
+            <!-- SILVER -->
+            <div class="sub-card" style="border-color:#00d2ff;">
+                <h3>SILVER EXEC</h3>
+                <div class="price">29€ <small style="font-size:0.8rem; color:#666;">/mese</small></div>
+                <ul>
+                    <li>Tutto il pacchetto Bronze</li>
+                    <li>Fatturazione Executive 2.0</li>
+                    <li>Catalogo Prestazioni Automatche</li>
+                    <li>Calcolatore Lordo/Netto</li>
+                </ul>
+                <button class="btn-action btn-blue" style="background:#00d2ff; color:black; border-color:#00d2ff" onclick="selectPlan('Silver')">ATTIVA EXECUTIVE</button>
+            </div>
+            <!-- GOLD -->
+            <div class="sub-card" style="border-color:var(--brand); box-shadow: 0 0 40px rgba(30,133,94,0.2);">
+                <div class="sub-badge" style="background:#ffc107; color:black;">MAXI-POWER</div>
+                <h3 style="color:var(--brand)">GOLD EMERALD</h3>
+                <div class="price">59€ <small style="font-size:0.8rem; color:#666;">/mese</small></div>
+                <ul>
+                    <li>Tutto dalla suite Silver</li>
+                    <li>Ponte Fiscale Real-time XML</li>
+                    <li>Auto-Anagrafica Agenzia AdE</li>
+                    <li>Caveau Anti-Hacker Protetto</li>
+                </ul>
+                <button class="btn-action btn-green" onclick="selectPlan('Gold')">SCEGLI GOLD (TUTTO)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRIVACY MODAL -->
+    <div id="v-privacy">
+        <div class="privacy-box">
+            <h2 style="color:var(--brand)">INFORMATIVA PRIVACY (GDPR)</h2>
+            <hr style="border-color:#333; margin:15px 0;">
+            <p>1. <b>SICUREZZA LOCALE</b>: L'Oracolo Pro opera in modalità <b>"Zero-Cloud"</b>. Tutti i dati fiscali, anagrafici e bancari inseriti sono memorizzati esclusivamente nella memoria locale del dispositivo dell'utente. Nessuna informazione viene inviata a server esterni senza il consenso esplicito dell'utente.</p>
+            <p>2. <b>PROTEZIONE ANTI-HACKER</b>: L'App è isolata dai database centralizzati, rendendo i tuoi dati invisibili a tentativi di hacking di massa. Sei tu l'unico custode della tua chiave d'accesso.</p>
+            <p>3. <b>DATA MINING</b>: Non effettuiamo alcun tipo di tracciamento o profilazione commerciale dei tuoi flussi di cassa.</p>
+            <button class="btn-action btn-blue" style="margin-top:20px;" onclick="showPrivacy(false)">CHIUDI E TORNA INDIETRO</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="no-print">
+            <div>
+                <div class="status-dot">● SQUADRA ELITE ATTIVA <span id="ver-badge" style="color:#718096; font-size:0.5rem; margin-left:10px;">v2026.11-ETERNAL-SEAL</span></div>
+                <h1 style="margin: 0; font-size: 1.2rem;">L'ORACOLO PRO: IL DOTTORE D'IMPRESA</h1>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <select id="profile-switcher" onchange="switchProfile(this.value)" style="background:#1a1c26; color:var(--brand); border:1px solid #333; border-radius:5px; padding:5px; font-size:0.7rem; cursor:pointer; font-weight:bold;">
+                    <option value="main">AZIENDA PRINCIPALE</option>
+                </select>
+                <button class="btn-small btn-green" onclick="addProfile()">+ NUOVA AZIENDA</button>
+                <button class="btn-small btn-red" onclick="window.print()">STAMPA REPORT</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="background: rgba(40,167,69,0.1); border: 1px solid #28a745; padding: 5px 12px; border-radius: 20px; color: #28a745; font-size: 0.65rem; font-weight: bold; display: flex; align-items: center; gap: 5px;">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l-9 4v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V4l-9-4zm0 20.91c-3.97-1.1-7-5.59-7-10.22V5.3l7-3.11 7 3.11v5.39c0 4.63-3.03 9.12-7 10.22zm-1-14.91v7h2v-7h-2zm0 9v2h2v-2h-2z"/></svg>
+                    OFFLINE MODE: ACTIVE
+                </div>
+                <div style="font-size:0.7rem; color:#28a745;">SYNC: S25 ULTRA SAFE</div>
+            </div>
+        </header>
+
+        <nav class="nav no-print">
+            <button class="nav-btn active" id="btn-diag" onclick="goTab('diag')">1. DIAGNOSI</button>
+            <button class="nav-btn" id="btn-mods" onclick="goTab('mods')">2. PRIMA NOTA</button>
+            <button class="nav-btn" id="btn-foodcost" onclick="goTab('foodcost')" style="border-color:#ffc107">3. FOOD COST & RADAR</button>
+            <button class="nav-btn" id="btn-menu" onclick="goTab('menu')" style="border-color:#00d2ff">4. GRAN MENU</button>
+            <button class="nav-btn" id="btn-social" onclick="goTab('social')" style="border-color:#ff4d4d">5. HUB SOCIAL & HUB</button>
+            <button class="nav-btn" id="btn-agenda" onclick="goTab('agenda')" style="border-color:#28a745">6. AGENDA & GOOGLE</button>
+            <button class="nav-btn" id="btn-caveau" onclick="goTab('caveau')">7. IL CAVEAU</button>
+            <button class="nav-btn" id="btn-inst" onclick="goTab('inst')" style="border-color:#fff">8. INSTALLAZIONE</button>
+            <button class="nav-btn" id="btn-fact" onclick="goTab('fact')" style="border-color:var(--brand)">9. FATTURAZIONE PRO</button>
+        </nav>
+
+        <!-- 1. DIAGNOSI & CSV ENGINE -->
+        <div id="v-diag" class="view">
+            <div class="grid">
+                <div class="card full" style="border-left: 5px solid var(--brand); background: rgba(30,133,94,0.02);">
+                                <select id="map-val"><option value="">-- Importo --</option></select>
+                            </div>
+                            <button class="btn-action btn-green" onclick="processCSV()" style="margin-top: 8px;">ANALIZZA E INTEGRA FLUSSI</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card third" style="text-align:center;"><h2>FLUSSI ATTIVI</h2><div id="diag-flussi" style="font-size: 2rem; font-weight: 800; color: #28a745;">0.00 €</div></div>
+                <div class="card third" style="text-align:center;"><h2>RICETTE ATTI</h2><div id="diag-rec-count" style="font-size: 2rem; font-weight: 800; color: #00d2ff;">0</div></div>
+                <div class="card third" style="text-align:center;"><h2>FATTURE SOSPESE</h2><div id="diag-invoices" style="font-size: 2rem; font-weight: 800; color: #ff4d4d;">0</div></div>
+                <div class="card full">
+                    <h2>PRESCRIZIONE DEL DOTTORE & CREATOR LOG</h2>
+                    <p id="diag-advice">Sistema operativo. Ricordati di scaricare il backup sul tuo S25 Ultra.</p>
+                    <div id="creator-log" style="font-size: 0.5rem; color: #4a5568; border-top: 1px solid #222; padding-top: 5px; margin-top: 10px; font-family: monospace;">
+                        SYSTEM HEARTBEAT: <span id="sw-status">INIZIALIZZAZIONE...</span> | DATABASE: <span id="db-status">OK</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. PRIMA NOTA (STUDIO CREATOR) -->
+        <div id="v-mods" class="view">
+            <div class="grid">
+                <div class="card half" style="border-top: 5px solid #28a745;">
+                    <h2 style="color:#28a745">PROGETTA MODULO (STUDIO CREATOR)</h2>
+                    <input id="mod-cat" placeholder="Categoria (es. Banche, Fornitori)">
+                    <input id="mod-sub" placeholder="SottoCat (es. BPM, Intesa)">
+                    <div style="background: #111; padding: 10px; border-radius: 8px; margin-bottom: 10px;">
+                        <label style="font-size:0.6rem;">CAMPI:</label><div id="fields-list" style="margin-bottom:5px;"></div>
+                        <div style="display:flex; gap:5px;"><input id="new-field-name" placeholder="Nome Campo" style="margin:0;"><button class="btn-green btn-small" onclick="addFieldToMod()">+</button></div>
+                    </div>
+                    <button class="btn-action btn-green" onclick="saveModule()">ATTIVA MODULO</button>
+                </div>
+                <div class="card half"><h2>MODULI ATTIVI</h2><div id="active-mods-list" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;"></div></div>
+                <div id="mod-form-card" class="card full" style="display:none; border:2px solid #28a745;">
+                    <h2 id="form-title" style="color:#28a745">COMPILA SCHEDA</h2>
+                    <div id="dynamic-form-fields" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;"></div>
+                    <button class="btn-action btn-green" onclick="saveRecord()" style="margin-top:15px;">SALVA IN ARCHIVIO</button>
+                    <button class="btn-red" style="margin-top:10px; padding:5px; font-size:0.6rem; border-radius:4px;" onclick="closeForm()">ANNULLA</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. FOOD COST & RADAR -->
+        <div id="v-foodcost" class="view">
+            <div class="grid">
+                <div class="card full" style="background: rgba(0,210,255,0.02); border: 1px solid #00d2ff;">
+                    <h2 style="color:#00d2ff">RADAR INFLAZIONE (WHAT-IF)</h2>
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <input id="radar-slider" type="range" min="0" max="100" value="0" oninput="updateRadar()" style="flex:1;">
+                        <div id="radar-val" style="font-size: 2rem; font-weight: 800; color: #ff4d4d; min-width: 80px;">0%</div>
+                    </div>
+                </div>
+                <div class="card half" style="border-top:3px solid #ffc107">
+                    <h2 style="color:#ffc107">MAGAZZINO & SMART IMPORT</h2>
+                    <div style="display:flex; gap:5px; margin-bottom:5px;"><input id="ing-nome" placeholder="Nome"><input id="ing-prezzo" type="number" placeholder="€/Kg" style="width:80px;"><button class="btn-green" onclick="addIngredient()">+</button></div>
+                    <textarea id="bulk-import" placeholder="Import Massa (Nome;Prezzo)" style="height:50px; font-size:0.7rem;"></textarea>
+                    <button class="btn-action btn-blue" onclick="bulkImport()">CARICA LISTA</button>
+                    <div style="max-height:100px; overflow-y:auto; margin-top:5px;"><table id="ing-table"><tbody id="ing-list"></tbody></table></div>
+                </div>
+                <div class="card half" style="border: 2px solid #007bff;">
+                    <h2 style="color:#007bff">PROGETTO PIATTO & ALLERGENI</h2>
+                    <input id="rec-nome" placeholder="Nome Piatto">
+                    <textarea id="rec-desc" placeholder="Descrizione emozionale per il menu..."></textarea>
+                    <div style="display:flex; gap:5px;"><select id="rec-ing-select" style="flex:2;"></select><input id="rec-ing-grammi" type="number" placeholder="Gr" style="flex:1;"><button class="btn-action btn-blue" onclick="addIngToRecipe()" style="width:auto;">ADD</button></div>
+                    <table style="margin-top:5px;"><tbody id="rec-list"></tbody></table>
+                    <h2 style="margin-top:10px; font-size:0.6rem;">ALLERGENI UE:</h2>
+                    <div id="allergen-checks" class="allergen-grid"></div>
+                    <div style="background:#111; padding:15px; border-radius:8px; text-align:center; margin-top:5px;">
+                        <div id="full-cost-val" style="font-size: 1.5rem; color: #ff4d4d;">0.00 €</div><label style="font-size:0.6rem;">FULL COST (LIVE RADAR)</label>
+                        <input id="rec-prezzo-vendita" type="number" placeholder="Prezzo Menu" style="text-align:center; margin-top:10px;">
+                        <button class="btn-action btn-green" onclick="saveRecipe()">SALVA NEL CAVEAU</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. GRAN MENU -->
+        <div id="v-menu" class="view">
+            <div class="grid">
+                <div class="card full" style="border-top: 5px solid #00d2ff;">
+                    <h2 style="color:#00d2ff">COMPONENTE MENU CLIENTE</h2>
+                    <div id="menu-library" class="no-print" style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 20px;"></div>
+                    <div id="menu-print-area" style="background: white; color: black; padding: 40px; border-radius: 12px;">
+                        <h1 style="text-align: center; border-bottom: 3px solid #000;">LA NOSTRA CARTA</h1>
+                        <div id="menu-items"></div>
+                        <div style="margin-top:30px; font-size:0.7rem; border-top:1px solid #ccc; padding-top:10px;"><b>NOTE ALLERGENI:</b> <span id="legend-text"></span></div>
+                    </div>
+                    <button class="btn-action btn-blue no-print" onclick="window.print()" style="margin-top:20px;">STAMPA FINALE PER SALA</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. SOCIAL HUB & RUBRICA -->
+        <div id="v-social" class="view">
+            <div class="grid">
+                <div class="card half" style="border-top:3px solid #ff4d4d">
+                    <h2>RUBRICA CONTATTI & ANAGRAFICA FISCALE</h2>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:5px;">
+                        <input id="cont-nome" placeholder="Nome / Ragione Sociale">
+                        <input id="cont-tel" placeholder="Cellulare">
+                        <input id="cont-piva" placeholder="P.IVA / C.F.">
+                        <input id="cont-sdi" placeholder="SDI / PEC">
+                    </div>
+                    <input id="cont-addr" placeholder="Indirizzo (Via, Civico, CAP, Città)">
+                    <button class="btn-action btn-green" onclick="addContact()">SALVA NUOVO CONTATTO</button>
+                    <div id="contact-list" style="max-height:200px; overflow-y:auto; margin-top:10px;"></div>
+                </div>
+                <div class="card half" style="background:#111;"><h2>AZIONE RAPIDA</h2><button class="btn-action btn-blue" onclick="window.open('https://api.whatsapp.com/send?text=Buongiorno, Oracolo ti contatta.')">MANDA ORDINE WHATSAPP</button></div>
+            </div>
+        </div>
+
+        <!-- 6. AGENDA STRATEGICA & GOOGLE -->
+        <div id="v-agenda" class="view">
+            <div class="grid">
+                <div class="card third" style="border-top: 5px solid #28a745;">
+                    <h2>PONTE GOOGLE</h2>
+                    <button class="btn-action btn-blue" style="background:white; color:#4285F4; border:1px solid #ddd; margin-bottom:10px;" onclick="window.open('https://calendar.google.com/')">GOOGLE CALENDAR</button>
+                    <button class="btn-action btn-green" style="background:white; color:#34A853; border:1px solid #ddd; margin-bottom:10px;" onclick="window.open('https://drive.google.com/')">GOOGLE DRIVE</button>
+                    <button class="btn-action btn-yellow" style="background:white; color:#FBBC05; border:1px solid #ddd;" onclick="window.open('https://docs.google.com/')">GOOGLE DOCS</button>
+                </div>
+                <div class="card full half"><h2>CALENDARIO SCADENZE</h2><div class="calendar-grid" id="calendar-box"></div></div>
+            </div>
+        </div>
+
+        <!-- 7. IL CAVEAU (SICUREZZA & STORICO) -->
+        <div id="v-caveau" class="view">
+            <div class="grid">
+                <div class="card half" style="border: 3px solid #28a745; text-align:center;">
+                    <h2 style="color:#28a745">ESPORTA NEL CAVEAU (S25 ULTRA)</h2>
+                    <p style="font-size:0.75rem; color:#a0aec0;">Scarica il Backup Criptato e conservalo sul tuo Smartphone.</p>
+                    <button class="btn-action btn-green" onclick="exportCaveau()">SALVA BACKUP ADESSO</button>
+                    <div style="margin-top:10px; font-size:0.6rem; color:#00d2ff; background:rgba(0,210,255,0.05); padding:8px; border-radius:6px;">
+                        <b>SYNC BLUETOOTH:</b> Invia il file scaricato al tuo Samsung via Bluetooth per una sincronizzazione senza fili e senza internet.
+                    </div>
+                </div>
+                <div class="card half" style="border: 1px dashed #444; text-align:center;">
+                    <h2 style="color:#a0aec0">RIPRISTINA DAL CAVEAU</h2>
+                    <input type="file" id="caveau-restore" style="display:none;" onchange="importCaveau(this)">
+                    <button class="btn-action btn-blue" onclick="document.getElementById('caveau-restore').click()">CARICA FILE BACKUP</button>
+                    <button class="btn-action btn-yellow" onclick="importDNA()" style="margin-top:10px; font-size:0.7rem;">RIPRISTINA VIA TESTO (DNA)</button>
+                </div>
+                <!-- 🔐 PONTE DI EMERGENZA -->
+                <div class="card full" style="border-top: 5px solid #ff4d4d; background: rgba(255,77,77,0.02);">
+                    <h2 style="color:#ff4d4d">PONTE DI EMERGENZA (DNA AZIENDALE) - ANTI-FURTO & SMARRIMENTO</h2>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                        <div>
+                            <p style="font-size:0.7rem; color:#a0aec0;">Trasforma l'azienda in testo. Incollalo in una Mail o WhatsApp a te stesso.</p>
+                            <button class="btn-action btn-red" onclick="copyDNA()">COPIA DNA AZIENDALE</button>
+                        </div>
+                        <div>
+                            <p style="font-size:0.7rem; color:#a0aec0;">Invia istantaneamente tutto il database via Email per massima sicurezza.</p>
+                            <button class="btn-action btn-blue" onclick="sendEmailBackup()">INVIA BACKUP VIA EMAIL</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card full">
+                    <h2 style="color:var(--brand)">DATABASE STORICO (ESTRATTI CAVEAU)</h2>
+                    <div id="archive-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. INSTALLAZIONE / INSTALLATION GUIDE (BILINGUAL) -->
+        <div id="v-inst" class="view">
+            <div class="grid">
+                <div class="card half" style="border-top: 5px solid var(--brand);">
+                    <h2 style="color:var(--brand)">🇮🇹 GUIDA INSTALLAZIONE (ITALIANO)</h2>
+                    <p style="font-size:0.8rem;">Trasforma l'Oracolo in un'App nativa sul tuo sistema:</p>
+                    <ul style="font-size:0.75rem; color:#a0aec0; line-height:1.6;">
+                        <li><b>Windows / Mac / Linux:</b> Clicca sull'icona ⊞ (Installa) nella barra degli indirizzi del browser (Chrome/Edge).</li>
+                        <li><b>Android (S25 Ultra):</b> Apri il menu ⋮ del browser e clicca su "Installa Applicazione".</li>
+                        <li><b>iPhone / iOS:</b> Clicca sull'icona "Condividi" ⎋ in Safari e seleziona "Aggiungi alla schermata Home".</li>
+                    </ul>
+                </div>
+                <div class="card half" style="border-top: 5px solid #718096;">
+                    <div class="card third">
+                    <h2>SALUTE AZIENDALE (BI)</h2>
+                    <div id="donut-container" style="height:120px; display:flex; align-items:center; justify-content:center;"></div>
+                    <div style="text-align:center; font-size:0.7rem; margin-top:5px; color:#718096">ENTRATE (VERDE) VS USCITE (ROSSO)</div>
+                </div>
+                <div class="card third">
+                    <h2>FATTURAZIONE (XML)</h2>
+                    <div style="font-size: 1.5rem; color: #ffc107; font-weight:bold;"><span id="diag-invoices">0</span></div>
+                    <div style="font-size: 0.6rem; color: #a0aec0;">DOCUMENTI DA INCASSARE</div>
+                </div>
+                <div class="card third">
+                    <h2>RADAR FISCALE (XML)</h2>
+                    <div style="font-size: 1.5rem; color: #ff4d4d; font-weight:bold;"><span id="diag-purchases">0</span></div>
+                    <div style="font-size: 0.6rem; color: #a0aec0;">DOCUMENTI DA PAGARE</div>
+                    <div id="radar-alerts" style="margin-top:10px; font-size:0.6rem;"></div>
+                </div>
+                    <h2 style="color:#718096">🇬🇧 INSTALLATION GUIDE (ENGLISH)</h2>
+                    <p style="font-size:0.8rem;">Convert The Oracle into a native App on your device:</p>
+                    <ul style="font-size:0.75rem; color:#a0aec0; line-height:1.6;">
+                        <li><b>Windows / Mac / Linux:</b> Click the ⊞ (Install) icon in the browser address bar (Chrome/Edge).</li>
+                        <li><b>Android (S25 Ultra):</b> Open the browser menu ⋮ and click "Install App".</li>
+                        <li><b>iPhone / iOS:</b> Click the "Share" ⎋ icon in Safari and select "Add to Home Screen".</li>
+                    </ul>
+                </div>
+                <div class="card full" style="text-align:center; background: rgba(30,133,94,0.1);">
+                    <h1 style="color:var(--brand); font-size:1rem;">ORACLO PRO: CERTIFIED MULTI-OS COMPLIANT</h1>
+                    <p style="font-size:0.7rem;">VERSION 2026.1 - GLOBAL EXECUTIVE EDITION</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. FATTURAZIONE PRO & PONTE FISCALE -->
+        <div id="v-fact" class="view">
+            <div class="grid">
+                <div class="card third" style="border-top: 5px solid var(--brand);">
+                    <h2 style="color:var(--brand)">DIREZIONE AZIENDALE (LOGO & DATI)</h2>
+                    <input type="file" id="logo-in" onchange="uploadLogo(this)" style="font-size:0.65rem;">
+                    <div id="logo-preview" style="height:50px; border:1px dashed #333; display:flex; align-items:center; justify-content:center; margin-bottom:10px;"></div>
+                    <input id="biz-name" placeholder="La tua Ragione Sociale">
+                    <input id="biz-piva" placeholder="P.IVA / Cod.Fiscale">
+                    <button class="btn-action btn-blue" onclick="saveConfig()" style="font-size:0.6rem; padding:8px;">SALVA CONFIG AZIENDA</button>
+                    
+                    <h2 style="margin-top:20px; color:#ffc107">CATALOGO PRESTAZIONI</h2>
+                    <div style="display:flex; gap:3px;"><input id="cat-name" placeholder="Servizio/Prodotto" style="font-size:0.6rem;"><button class="btn-green" style="width:30px;" onclick="saveCatalogItem()">+</button></div>
+                    <div id="catalog-list" style="max-height:100px; overflow-y:auto; font-size:0.65rem;"></div>
+                </div>
+                <div class="card third" style="background: rgba(30,133,94,0.05); border: 2px solid var(--brand);">
+                    <h2 style="color:var(--brand); text-align:center;">OFFICINA FATTURE 2.0</h2>
+                    <div style="font-size:0.7rem; font-weight:bold; color:#ffc107; margin-bottom:10px;">PROSSIMO NUMERO: <span id="inv-next-num"></span></div>
+                    <div style="display:flex; gap:5px; margin-bottom:10px;">
+                        <select id="inv-client" style="flex:1; margin:0;"><option value="">-- Seleziona Cliente --</option></select>
+                        <button class="btn-green" style="font-size:0.6rem; padding:0 8px;" onclick="goTab('social')">ANAGRAFICA</button>
+                    </div>
+                    <input id="inv-desc" placeholder="Descrizione Prestazione o Vendita">
+                    <div style="background:#111; padding:10px; border-radius:8px; margin-bottom:10px;">
+                        <label style="font-size:0.6rem; color:#a0aec0;">CALCOLATORE LORDO/NETTO:</label>
+                        <div style="display:flex; gap:5px; margin-top:5px;">
+                            <div><small>NETTO €</small><input id="inv-net" type="number" oninput="calcInvo(true)" style="margin:0;"></div>
+                            <div><small>IVA %</small><select id="inv-vat" onchange="calcInvo(true)" style="margin:0;"><option value="22">22%</option><option value="10">10%</option><option value="4">4%</option><option value="0">0%</option></select></div>
+                            <div><small>LORDO €</small><input id="inv-gross" type="number" oninput="calcInvo(false)" style="margin:0; border-color:#28a745;"></div>
+                        </div>
+                    </div>
+                    <label style="font-size:0.6rem; color:#718096;"><input type="checkbox" id="inv-ritenuta" onchange="calcInvo(true)"> Applica Ritenuta d'Acconto (20%)</label>
+                    <div style="background:var(--brand); padding:10px; border-radius:8px; text-align:center; margin-top:10px;">
+                        <div id="inv-final-tot" style="font-size: 1.5rem; font-weight:bold;">0.00 €</div>
+                        <small>TOTALE DA CORRISPONDERE</small>
+                    </div>
+                    <button class="btn-action btn-green" onclick="saveInvoice()" style="margin-top:10px;">GENERA, ARCHIVIA E PREDISPONI PDF</button>
+                </div>
+                <div class="card third" style="border-top: 5px solid #ff4d4d; background: rgba(255,77,77,0.02)">
+                    <h2 style="color:#ff4d4d">PONTE FISCALE & CASSETTO</h2>
+                    <p style="font-size:0.65rem;">Accedi al portale ufficiale e scarica i tuoi XML.</p>
+                    <button class="btn-action btn-blue" onclick="window.open('https://iampe.agenziaentrate.gov.it/lp-fe-entratel-fisconline/p/login')">ACCEDI AL CASSETTO FISCALE (SPID/CIE)</button>
+                    <hr style="border:0.5px solid #333; margin:10px 0;">
+                    <p style="font-size:0.65rem;">Importa XML FatturaPA (Attive/Passive).</p>
+                    <input type="file" id="xml-in" style="display:none" multiple onchange="importXML(this)" accept=".xml">
+                    <button class="btn-action btn-red" onclick="document.getElementById('xml-in').click()">IMPORTA XML AGENZIA</button>
+                    <button class="btn-action btn-blue" onclick="exportXML()" style="margin-top:5px;">GENERA XML FATTURAPA</button>
+                </div>
+                <div class="card full">
+                    <h2 style="color:var(--brand)">CRONOLOGIA FATTURAZIONE EXECUTIVE</h2>
+                    <div id="invoice-history" style="max-height:300px; overflow-y:auto;"></div>
+                </div>
+            </div>
+            <!-- AREA STAMPA FATTURA A4 (NASCOSTA) -->
+            <div id="print-invoice" style="display:none; background:white; color:black; padding:50px; font-family:'Times New Roman', serif;">
+                <div style="display:flex; justify-content:space-between; border-bottom:3px solid #1e855e; padding-bottom:20px;">
+                    <div id="p-logo"></div>
+                    <div style="text-align:right;">
+                        <h1 style="margin:0; color:#1e855e; font-size:2.5rem;">FATTURA</h1>
+                        <p id="p-num" style="font-size:1.2rem; font-weight:bold;"></p>
+                        <p id="p-date"></p>
+                    </div>
+                </div>
+                <div style="margin-top:40px; display:grid; grid-template-columns: 1fr 1fr; gap:50px;">
+                    <div style="border-left:5px solid #eee; padding-left:15px;">
+                        <h3 style="color:#1e855e; margin:0 0 10px 0;">EMITTENTE</h3>
+                        <p id="p-biz" style="font-size:0.9rem; line-height:1.4;"></p>
+                    </div>
+                    <div style="border-left:5px solid #eee; padding-left:15px;">
+                        <h3 style="color:#1e855e; margin:0 0 10px 0;">DESTINATARIO</h3>
+                        <p id="p-client" style="font-size:0.9rem; line-height:1.4;"></p>
+                    </div>
+                </div>
+                <table style="margin-top:50px; width:100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background:#f4f4f4; border-bottom:2px solid #1e855e;">
+                            <th style="padding:15px; text-align:left;">DESCRIZIONE PRESTAZIONE / VENDITA</th>
+                            <th style="padding:15px; text-align:right;">IMP.TO NETTO</th>
+                            <th style="padding:15px; text-align:right;">IVA</th>
+                            <th style="padding:15px; text-align:right;">TOTALE</th>
+                        </tr>
+                    </thead>
+                    <tbody id="p-body"></tbody>
+                </table>
+                <div style="display:flex; justify-content:flex-end; margin-top:30px;">
+                    <div style="text-align:right; min-width:250px; border-top:2px solid #1e855e; padding-top:15px;">
+                        <div id="p-totals-box"></div>
+                        <h2 id="p-total" style="font-size:1.8rem; color:#1e855e; margin-top:10px;"></h2>
+                    </div>
+                </div>
+                <div style="margin-top:100px; font-size:0.75rem; color:#666; font-style:italic;">Documento prodotto con L'Oracolo Pro - Unità Diagnostica Portatile.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // CONSOLIDATED MASTER ENGINE
+        const OracleEngine = {
+          historicalAverages: { pranzo: { cucina: 3, sala: 2, picco: "13:00" }, cena: { cucina: 5, sala: 4, picco: "21:00" }, weekend_cena: { cucina: 7, sala: 6, picco: "21:30" } },
+          predictStaffing: (hour, estimatedGuests) => {
+            let baseCucina = 2; let baseSala = 1; const loadFactor = Math.ceil(estimatedGuests / 15);
+            if (hour >= 12 && hour <= 14) { baseCucina += 2; baseSala += 2; } else if (hour >= 19 && hour <= 23) { baseCucina += 4; baseSala += 4; }
+            return { cucina: baseCucina + loadFactor, sala: baseSala + loadFactor, rushProbability: (hour >= 20 && hour <= 22) ? "Alta" : "Bassa" };
+          },
+          checkStockOracle: (inventory) => {
+            const alerts = []; inventory.forEach(item => { if (item.current < item.predictedDemand * 1.5) { alerts.push({ name: item.name, urgency: item.current < item.predictedDemand ? "Critica" : "Moderata", message: `Rischio esaurimento entro ${item.daysLeft} ore.` }); } });
+            return alerts;
+          }
+        };
+
+        const DoctorLogic = {
+          BENCHMARKS: { primeCostMax: 60, laborCostMax: 35, foodCostMax: 30, utilityCostMax: 5 },
+          calculateVitals: (incassi, spese) => {
+            const totalExpenses = Object.values(spese).reduce((a, b) => a + b, 0); const profit = incassi - totalExpenses;
+            const laborCostPct = (spese.personale / incassi) * 100; const foodCostPct = (spese.materiePrime / incassi) * 100;
+            const primeCostPct = laborCostPct + foodCostPct; const utilityCostPct = (spese.utenze / incassi) * 100;
+            return { revenue: incassi, profit, profitMargin: (profit/incassi*100).toFixed(1), laborCost: laborCostPct.toFixed(1), foodCost: foodCostPct.toFixed(1), primeCost: primeCostPct.toFixed(1), utilityCost: utilityCostPct.toFixed(1), isHealthy: primeCostPct <= 60 };
+          }
+        };
+
+        const ModuleManager = {
+          SCHEMAS: { banca: { title:"Banca", fields:[{id:"nome", label:"Nome"},{id:"iban", label:"IBAN"}] }, assegno: { title:"Assegno", fields:[{id:"bancaId", label:"Banca"},{id:"importo", label:"Importo"}] } },
+          getEntities: (cat) => JSON.parse(localStorage.getItem(`oracle_${cat}`) || "[]")
+        };
+
+        // CORE DB & SYNC
+        var currentProfile = localStorage.getItem('oracle_active_profile') || "main";
+        var DB_KEYS = ['ing', 'recipes', 'mods', 'records', 'contacts', 'agenda', 'invoices', 'purchases', 'catalog', 'biz_config'];
+        
+        function getStorage(key) { return JSON.parse(localStorage.getItem(currentProfile + "_" + key) || (key === 'biz_config' ? '{"setupDone":false}' : "[]")); }
+        function setStorage(key, val) { localStorage.setItem(currentProfile + "_" + key, JSON.stringify(val)); }
+
+        var ingredients = getStorage('ing');
+        var savedRecipes = getStorage('recipes');
+        var modules = getStorage('mods');
+        var records = getStorage('records');
+        var contacts = getStorage('contacts');
+        var invoices = getStorage('invoices');
+        var purchases = getStorage('purchases');
+        var catalog = getStorage('catalog');
+        var bizConfig = getStorage('biz_config');
+        var profiles = JSON.parse(localStorage.getItem('oracle_profiles_list') || '[{"id":"main","name":"AZIENDA PRINCIPALE"}]');
+        
+        var ALLERGENS = ["Glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia", "Latte", "Frutta Guscio", "Sedano", "Senape", "Sesamo", "Anidride Solforosa", "Lupini", "Molluschi"];
+        var radarFactor = 1.0;
+        var overheadPerDish = 5.25;
+
+        // INIZIALIZZAZIONE DEFAULT
+        if(modules.length === 0) {
+            modules = [{ id: 101, cat: "BANCHE", sub: "Conto BPM", fields: ["IBAN", "Saldo"], icon: "🏦" }];
+            localStorage.setItem('oracle_mods', JSON.stringify(modules));
+        }
+
+        // NAVIGATION & CORE
+        var currentPin = "";
+        function pressPin(n) {
+            currentPin += n;
+            var dots = document.querySelectorAll('.pin-dot');
+            if(dots.length > 0) {
+                for(var i=0; i<currentPin.length; i++) if(dots[i]) dots[i].style.background = 'var(--brand)';
+            }
+            if(currentPin.length === 4) {
+                var mPin = localStorage.getItem('oracle_master_pin') || "1234";
+                if(currentPin === mPin) {
+                    if(document.getElementById('skip-pin-check') && document.getElementById('skip-pin-check').checked) {
+                        bizConfig.skipPin = true;
+                        setStorage('biz_config', bizConfig);
+                    }
+                    document.getElementById('v-pin').style.display = 'none';
+                    currentPin = "";
+                    goTab('diag');
+                } else {
+                    alert("PIN ERRATO!");
+                    clearPin();
+                }
+            }
+        }
+        function clearPin() { currentPin = ""; document.querySelectorAll('.pin-dot').forEach(d => d.style.background = 'transparent'); }
+
+        function enterApp() {
+            if(!bizConfig.setupDone) {
+                document.getElementById('v-home').style.display='none';
+                document.getElementById('v-choice').style.display='flex';
+            } else {
+                if(bizConfig.skipPin) {
+                    document.getElementById('v-home').style.display='none';
+                    goTab('diag');
+                } else {
+                    document.getElementById('v-home').style.display='none';
+                    document.getElementById('v-pin').style.display='flex';
+                }
+            }
+        }
+
+        function switchProfile(id) {
+            localStorage.setItem('oracle_active_profile', id);
+            location.reload();
+        }
+
+        function addProfile() {
+            var n = prompt("NOME NUOVA AZIENDA:");
+            if(!n) return;
+            var id = "biz_" + Date.now();
+            profiles.push({id:id, name:n.toUpperCase()});
+            localStorage.setItem('oracle_profiles_list', JSON.stringify(profiles));
+            switchProfile(id);
+        }
+
+        function renderSwitcher() {
+            var s = document.getElementById('profile-switcher');
+            s.innerHTML = "";
+            profiles.forEach(p => {
+                s.innerHTML += '<option value="'+p.id+'" '+(p.id === currentProfile ? 'selected' : '')+'>'+p.name+'</option>';
+            });
+        }
+
+        function resetAppTotal() {
+            if(confirm("ATTENZIONE: RESET TOTALE DI TUTTI I DATI. PROCEDERE?")) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+
+        function selectUType(type) {
+            selectedUType = type;
+            document.getElementById('v-choice').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('v-choice').style.display = 'none';
+                document.getElementById('v-setup').style.display = 'flex';
+                document.getElementById('v-setup').style.opacity = '1';
+                
+                const perZone = document.getElementById('setup-fields-personal');
+                const bizZone = document.getElementById('setup-fields-biz');
+                const title = document.querySelector('#v-setup h2');
+                
+                if(type === 'biz') {
+                    title.innerText = "CABINA REGIA (AZIENDA)";
+                    title.style.color = "var(--brand)";
+                    perZone.previousElementSibling.innerText = "Anagrafica Creator";
+                    bizZone.style.display = "block";
+                    perZone.innerHTML = '<input class="input-master" id="setup-name" placeholder="Nome"><input class="input-master" id="setup-surname" placeholder="Cognome"><input class="input-master" id="setup-phone" placeholder="Cellulare" type="tel"><input class="input-master" id="setup-email" placeholder="Email" type="email">';
+                } else {
+                    title.innerText = "CABINA REGIA (PRIVATO)";
+                    title.style.color = "#00d2ff";
+                    perZone.previousElementSibling.innerText = "Dati Identità";
+                    bizZone.style.display = "none";
+                    perZone.innerHTML = '<input class="input-master" id="setup-name" placeholder="Nome e Cognome"><input class="input-master" id="setup-piva" placeholder="Codice Fiscale"><input class="input-master" id="setup-address" placeholder="Indirizzo di Residenza"><input class="input-master" id="setup-email" placeholder="Email (PEC opzionale)" type="email">';
+                }
+            }, 600);
+        }
+
+        function handleLogo(input) {
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                bizConfig.logo = e.target.result;
+                var p = document.getElementById('logo-preview');
+                p.innerHTML = '<img src="'+e.target.result+'" style="max-height:100%; max-width:100%;">';
+                p.style.opacity = "1";
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+
+        function finalizeSetupMaster() {
+            if(!document.getElementById('privacy-check').checked) return alert("EFFETTUARE IL CHECK-IN PRIVACY PER PROSEGUIRE.");
+            bizConfig.privacyAccepted = true;
+            bizConfig.type = selectedUType;
+            bizConfig.setupDone = true;
+
+            if(selectedUType === 'biz') {
+                bizConfig.owner_nome = document.getElementById('setup-name').value;
+                bizConfig.owner_cognome = document.getElementById('setup-surname').value;
+                bizConfig.owner_tel = document.getElementById('setup-phone').value;
+                bizConfig.owner_email = document.getElementById('setup-email').value;
+                bizConfig.name = document.getElementById('setup-bizname').value;
+                bizConfig.piva = document.getElementById('setup-piva').value;
+                bizConfig.sdi = document.getElementById('setup-sdi').value;
+                bizConfig.addr = document.getElementById('setup-address').value;
+            } else {
+                bizConfig.name = document.getElementById('setup-name').value; 
+                bizConfig.piva = document.getElementById('setup-piva').value;
+                bizConfig.addr = document.getElementById('setup-address').value;
+                bizConfig.owner_email = document.getElementById('setup-email').value;
+            }
+            
+            localStorage.setItem('oracle_biz_config', JSON.stringify(bizConfig));
+            document.getElementById('v-setup').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('v-setup').style.display = 'none';
+                document.getElementById('v-subscription').style.display = 'flex';
+            }, 600);
+        }
+
+        function showPrivacy(on) {
+            document.getElementById('v-privacy').style.display = on ? 'flex' : 'none';
+        }
+        function downloadPrivacy() {
+            var txt = "INFORMATIVA PRIVACY L'ORACOLO PRO\nModello Zero-Cloud Safe\nI tuoi dati sono custoditi nel caveau del tuo dispositivo.\nConformità GDPR v2026.3";
+            var b = new Blob([txt], {type: 'text/plain'});
+            var u = URL.createObjectURL(b);
+            var a = document.createElement('a'); a.href=u; a.download='GDPR_PRIVACY_ORACOLO.txt'; a.click();
+        }
+
+        function selectPlan(plan) {
+            bizConfig.plan = plan;
+            // Set PIN during setup for new users
+            var p = prompt("IMPOSTA PIN DI SICUREZZA A 4 CIFRE (Default 1234):", "1234");
+            localStorage.setItem('oracle_master_pin', p || "1234");
+            bizConfig.setupDone = true;
+            bizConfig.trialStartDate = new Date().toISOString();
+            setStorage('biz_config', bizConfig);
+            document.getElementById('v-subscription').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('v-subscription').style.display = 'none';
+                goTab('diag');
+                alert("ATTIVAZIONE PIANO " + plan.toUpperCase() + " COMPLETATA. SQUADRA ELITE ATTIVA.");
+            }, 600);
+        }
+
+        function goTab(id) {
+            document.querySelectorAll('.view').forEach(function(v){ v.style.display = 'none'; });
+            document.querySelectorAll('.nav-btn').forEach(function(b){ b.classList.remove('active'); });
+            var targetView = document.getElementById('v-'+id);
+            if(targetView) targetView.style.display = 'block';
+            var bid = 'btn-' + id;
+            if(document.getElementById(bid)) document.getElementById(bid).classList.add('active');
+            
+            if(id === 'diag') renderDashboard();
+            if(id === 'mods') renderModules();
+            if(id === 'foodcost') { renderIngredients(); initAllergenGrid(); }
+            if(id === 'menu') renderMenuLibrary();
+            if(id === 'social') renderContacts();
+            if(id === 'agenda') renderCalendar();
+            if(id === 'caveau') renderArchive();
+            if(id === 'fact') { renderLogoPreview(); renderInvoices(); renderRadar(); }
+        }
+
+        // 2. PRIMA NOTA
+        var currentFields = [];
+        function addFieldToMod() { var f = document.getElementById('new-field-name').value; if(f) { currentFields.push(f); document.getElementById('new-field-name').value = ""; renderFieldsPreview(); } }
+        function renderFieldsPreview() { var l = document.getElementById('fields-list'); l.innerHTML = ""; currentFields.forEach(function(f){ l.innerHTML += '<span class="day active" style="background:#007bff; padding:3px 8px; margin-right:5px; border-radius:4px; font-size:0.6rem;">' + f + '</span>'; }); }
+        function saveModule() { var c = document.getElementById('mod-cat').value; if(c && currentFields.length) { modules.push({id:Date.now(), cat:c, sub:document.getElementById('mod-sub').value, fields:currentFields, icon:"📂"}); localStorage.setItem('oracle_mods', JSON.stringify(modules)); currentFields=[]; renderFieldsPreview(); renderModules(); markMod(); alert("Modulo Attivo!"); } }
+        function renderModules() { var b = document.getElementById('active-mods-list'); b.innerHTML = ""; modules.forEach(function(m){ b.innerHTML += '<div class="card" style="text-align:center; cursor:pointer;" onclick="openForm('+m.id+')"><div style="font-size:1.5rem;">'+(m.icon||"📂")+'</div><b>'+m.cat+'</b></div>'; }); }
+        var activeMod = null;
+        function openForm(id) { 
+            activeMod = modules.find(function(m) { return m.id === id; }); 
+            document.getElementById('mod-form-card').style.display="block"; 
+            var f = document.getElementById('dynamic-form-fields'); 
+            f.innerHTML=""; 
+            activeMod.fields.forEach(function(field) { f.innerHTML += '<div><label style="font-size:0.6rem;">'+field+'</label><input class="dyn-in" data-field="'+field+'"></div>'; }); 
+        }
+        function saveRecord() { var d = {}; document.querySelectorAll('.dyn-in').forEach(function(i) { d[i.dataset.field] = i.value; }); records.push({id:Date.now(), modId:activeMod.id, cat:activeMod.cat, values:d}); localStorage.setItem('oracle_records', JSON.stringify(records)); document.getElementById('mod-form-card').style.display="none"; markMod(); alert("Scheda Salvata!"); }
+        function closeForm() { document.getElementById('mod-form-card').style.display="none"; }
+
+        // 3. FOOD COST & RADAR
+        function addIngredient() { var n = document.getElementById('ing-nome').value; var p = parseFloat(document.getElementById('ing-prezzo').value); if(n && p){ ingredients.push({nome:n, price:p}); localStorage.setItem('oracle_ing', JSON.stringify(ingredients)); renderIngredients(); markMod(); } }
+        function renderIngredients() { var s = document.getElementById('rec-ing-select'); var l = document.getElementById('ing-list'); s.innerHTML = '<option value="">-- Ingrediente --</option>'; l.innerHTML = ""; ingredients.forEach((ing, i) => { s.innerHTML += '<option value="'+i+'">'+ing.nome+'</option>'; l.innerHTML += '<tr><td>'+ing.nome+'</td><td>'+ing.price+'€</td></tr>'; }); }
+        function bulkImport() { var lines = document.getElementById('bulk-import').value.split('\n'); lines.forEach(l => { var p = l.split(';'); if(p[1]) ingredients.push({nome:p[0].trim(), price:parseFloat(p[1])}); }); localStorage.setItem('oracle_ing', JSON.stringify(ingredients)); renderIngredients(); alert("Caricati!"); }
+        var currentRecipeIngs = [];
+        function addIngToRecipe() { var idx = document.getElementById('rec-ing-select').value; var q = parseFloat(document.getElementById('rec-ing-grammi').value); if(idx!=="" && q){ currentRecipeIngs.push({nome:ingredients[idx].nome, price:ingredients[idx].price, qta:q}); renderRecipeActive(); } }
+        function renderRecipeActive() { var l = document.getElementById('rec-list'); l.innerHTML = ""; var tot = 0; currentRecipeIngs.forEach(r => { var c = ((r.price * radarFactor)/1000)*r.qta; tot += c; l.innerHTML += '<tr><td>'+r.nome+'</td><td>'+r.qta+'g</td><td>'+c.toFixed(2)+'€</td></tr>'; }); document.getElementById('full-cost-val').innerText = (tot + overheadPerDish).toFixed(2) + " €"; }
+        function initAllergenGrid() { var g = document.getElementById('allergen-checks'); g.innerHTML = ""; ALLERGENS.forEach((a, i) => { g.innerHTML += '<div class="allergen-item"><input type="checkbox" value="'+(i+1)+'" class="all-check"> '+(i+1)+'</div>'; }); }
+        function updateRadar() { var v = document.getElementById('radar-slider').value; radarFactor = 1 + (v/100); document.getElementById('radar-val').innerText = v + "%"; renderRecipeActive(); }
+        function saveRecipe() { var n = document.getElementById('rec-nome').value; var p = document.getElementById('rec-prezzo-vendita').value; var alls = []; document.querySelectorAll('.all-check:checked').forEach(c => alls.push(c.value)); if(n && p){ savedRecipes.push({id:Date.now(), nome:n, desc:document.getElementById('rec-desc').value, price:p, allergens:alls}); localStorage.setItem('oracle_recipes', JSON.stringify(savedRecipes)); markMod(); alert("Ricetta Archiviata!"); } }
+
+        // 4. GRAN MENU
+        function renderMenuLibrary() { var lib = document.getElementById('menu-library'); lib.innerHTML = ""; savedRecipes.forEach((r, idx) => { lib.innerHTML += '<div class="card" onclick="addToMenu('+idx+')"><b>'+r.nome+'</b><br>€ '+r.price+'</div>'; }); }
+        var menuItems = [];
+        function addToMenu(idx) { menuItems.push(savedRecipes[idx]); renderMenuPrint(); }
+        function renderMenuPrint() { var target = document.getElementById('menu-items'); var leg = document.getElementById('legend-text'); target.innerHTML =""; leg.innerHTML =""; var usedArr = {}; menuItems.forEach(m => { var a = m.allergens.length ? " ["+m.allergens.join(",")+"]" : ""; target.innerHTML += '<div style="display:flex; justify-content:space-between; margin-bottom:10px;"><span><b>'+m.nome.toUpperCase()+a+'</b><br><small>'+m.desc+'</small></span><b>€ '+m.price+'</b></div>'; m.allergens.forEach(all => usedArr[all]=true); }); for(var k in usedArr) leg.innerHTML += k+": "+ALLERGENS[k-1]+" | "; }
+
+        // 5. SOCIAL & HUB PRO
+        function addContact() {
+            var n = document.getElementById('cont-nome').value;
+            var t = document.getElementById('cont-tel').value;
+            var p = document.getElementById('cont-piva').value;
+            var s = document.getElementById('cont-sdi').value;
+            var a = document.getElementById('cont-addr').value;
+            if(n){
+                contacts.push({nome:n, tel:t, piva:p, sdi:s, addr:a});
+                localStorage.setItem('oracle_contacts', JSON.stringify(contacts));
+                renderContacts(); markMod();
+                [document.getElementById('cont-nome'), document.getElementById('cont-tel'), document.getElementById('cont-piva'), document.getElementById('cont-sdi'), document.getElementById('cont-addr')].forEach(i => i.value="");
+            }
+        }
+        function renderContacts() {
+            var b = document.getElementById('contact-list'); b.innerHTML = "";
+            contacts.forEach(function(c, idx) {
+                b.innerHTML += '<div class="contact-item" style="padding:10px; background:#111; border-radius:8px; margin-bottom:5px; position:relative;">'+
+                    '<b>'+c.nome+'</b><br><small style="color:#718096">'+(c.piva || "FISCAL DATA MISSING")+'</small>'+
+                    '<button class="btn-red" style="position:absolute; right:10px; top:10px; padding:2px 5px; font-size:0.5rem;" onclick="deleteContact('+idx+')">X</button>'+
+                    '</div>';
+            });
+            if(document.getElementById('v-fact').style.display === 'block') renderInvoices();
+        }
+        function deleteContact(idx) { if(confirm("Eliminare contatto?")) { contacts.splice(idx,1); localStorage.setItem('oracle_contacts', JSON.stringify(contacts)); renderContacts(); } }
+
+        // 6. AGENDA
+        function renderCalendar() { var b = document.getElementById('calendar-box'); b.innerHTML = ""; for(var i=1; i<=31; i++){ b.innerHTML += '<div class="day '+(i===new Date().getDate()?'today':'')+'">'+i+'</div>'; } }
+
+        // 7. CAVEAU & SICUREZZA TOTALE
+        var needsBackup = false;
+        function exportCaveau() { needsBackup = false; var d = {}; DB_KEYS.forEach(function(k){ d[k] = localStorage.getItem(k); }); var b = new Blob([JSON.stringify(d)], {type:'application/json'}); var u = URL.createObjectURL(b); var a = document.createElement('a'); a.href=u; a.download='oracle_vault_'+new Date().toISOString().slice(0,10)+'.json'; a.click(); alert("Backup su S25 Ultra Pronto!"); }
+        function importCaveau(input) { var reader = new FileReader(); reader.onload = function(e){ var d = JSON.parse(e.target.result); Object.keys(d).forEach(function(k){ localStorage.setItem(k, d[k]); }); window.location.reload(); }; reader.readAsText(input.files[0]); }
+        
+        function copyDNA() {
+            var d = {}; DB_KEYS.forEach(function(k){ d[k] = localStorage.getItem(k); });
+            var str = btoa(unescape(encodeURIComponent(JSON.stringify(d))));
+            navigator.clipboard.writeText(str).then(function(){ alert("DNA AZIENDALE COPIATO! Incollalo in una Mail o in un file sicuro."); needsBackup = false; });
+        }
+        function importDNA() {
+            var str = prompt("INCOLLA QUI IL CODICE DNA PER IL RIPRISTINO:");
+            if(!str) return;
+            try {
+                var d = JSON.parse(decodeURIComponent(escape(atob(str))));
+                Object.keys(d).forEach(function(k){ localStorage.setItem(k, d[k]); });
+                window.location.reload();
+            } catch(e) { alert("ERRORE: Codice DNA non valido!"); }
+        }
+        function sendEmailBackup() {
+            var d = {}; DB_KEYS.forEach(function(k){ d[k] = localStorage.getItem(k); });
+            var body = "COPIA E CONSERVA QUESTO CODICE PER IL RECUPERO:\n\n" + btoa(unescape(encodeURIComponent(JSON.stringify(d))));
+            window.location.href = "mailto:?subject=ORACLO PRO BACKUP&body=" + encodeURIComponent(body);
+        }
+        
+        function renderArchive() { var b = document.getElementById('archive-list'); b.innerHTML = ""; if(records.length===0) { b.innerHTML = '<p style="text-align:center; color:#718096">Nessun dato nel Caveau. Compila la Prima Nota!</p>'; return; } records.forEach(function(r){ var v = ""; for(var k in r.values) v += k+": "+r.values[k]+" | "; b.innerHTML += '<div class="card" style="margin-bottom:8px; font-size:0.7rem;"><b>'+r.cat+'</b><br>'+v+'</div>'; }); }
+
+        window.onbeforeunload = function(e) {
+            if(needsBackup) {
+                var msg = "ATTENZIONE ALBERTO! Hai modifiche non ancora messe al sicuro nel Caveau. Sei sicuro di voler uscire?";
+                e.returnValue = msg;
+                return msg;
+            }
+        };
+
+        // TRACKING MODIFICHE
+        function markMod() { needsBackup = true; }
+        // AGGIUNGERE markMod() ALLA FINE DI OGNI SALVATAGGIO
+
+        // 9. FATTURAZIONE PRO EXECUTIVE (2.0)
+        function saveConfig() {
+            bizConfig.name = document.getElementById('biz-name').value;
+            bizConfig.piva = document.getElementById('biz-piva').value;
+            localStorage.setItem('oracle_biz_config', JSON.stringify(bizConfig));
+            alert("Configurazione Azienda Salvata!");
+        }
+        function uploadLogo(input) {
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                bizConfig.logo = e.target.result;
+                localStorage.setItem('oracle_biz_config', JSON.stringify(bizConfig));
+                renderLogoPreview();
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+        function renderLogoPreview() {
+            var p = document.getElementById('logo-preview');
+            if(bizConfig.logo) p.innerHTML = '<img src="'+bizConfig.logo+'" style="max-height:100%; max-width:100%;">';
+            document.getElementById('biz-name').value = bizConfig.name || "";
+            document.getElementById('biz-piva').value = bizConfig.piva || "";
+        }
+        function saveCatalogItem() {
+            var n = document.getElementById('cat-name').value;
+            if(n) { catalog.push(n); localStorage.setItem('oracle_catalog', JSON.stringify(catalog)); renderCatalog(); document.getElementById('cat-name').value=""; }
+        }
+        function renderCatalog() {
+            var b = document.getElementById('catalog-list'); b.innerHTML = "";
+            catalog.forEach(function(item, idx){ b.innerHTML += '<div style="padding:4px; border-bottom:1px solid #222; cursor:pointer;" onclick="pickCatalog('+idx+')">▸ '+item+'</div>'; });
+        }
+        function pickCatalog(idx) { document.getElementById('inv-desc').value = catalog[idx]; }
+
+        function calcInvo(fromNet) {
+            var n = parseFloat(document.getElementById('inv-net').value) || 0;
+            var v = parseInt(document.getElementById('inv-vat').value) || 0;
+            var g = parseFloat(document.getElementById('inv-gross').value) || 0;
+            var rit = document.getElementById('inv-ritenuta').checked;
+
+            if(fromNet) {
+                g = n + (n * v / 100);
+                document.getElementById('inv-gross').value = g.toFixed(2);
+            } else {
+                n = g / (1 + (v/100));
+                document.getElementById('inv-net').value = n.toFixed(2);
+            }
+            
+            var final = g;
+            if(rit) final = g - (n * 0.20); 
+            document.getElementById('inv-final-tot').innerText = final.toFixed(2) + " €";
+        }
+
+        function renderInvoices() {
+            var h = document.getElementById('invoice-history');
+            var sel = document.getElementById('inv-client');
+            h.innerHTML = "";
+            sel.innerHTML = '<option value="">-- Seleziona Cliente --</option>';
+            contacts.forEach(function(c){ sel.innerHTML += '<option value="'+c.nome+'">'+c.nome+'</option>'; });
+
+            if(invoices.length === 0) h.innerHTML = "<p style='font-size:0.7rem; color:#666;'>Nessuna fattura in archivio.</p>";
+            invoices.forEach(function(inv, idx) {
+                var statusColor = inv.status === 'INCASSATA' ? '#28a745' : '#ff4d4d';
+                h.innerHTML += '<div class="card" style="margin-bottom:10px; border-left:4px solid '+statusColor+';">'+
+                    '<div style="display:flex; justify-content:space-between; align-items:center;">'+
+                    '<span><b>NUM. FATTURA: '+inv.num+'</b> | '+inv.client.nome+' | <b>'+inv.total.toFixed(2)+'€</b></span>'+
+                    '<div>'+
+                    '<button class="btn-small btn-blue" onclick="printInvoice('+idx+')">STAMPA A4</button> '+
+                    '<button class="btn-small btn-yellow" onclick="toggleInvoice('+idx+')">STATO</button> '+
+                    '<button class="btn-small btn-red" onclick="deleteInvoice('+idx+')">X</button>'+
+                    '</div></div></div>';
+            });
+            document.getElementById('inv-next-num').innerText = (invoices.length + 1) + "/2026";
+            document.getElementById('diag-invoices').innerText = invoices.filter(function(i){ return i.status !== 'INCASSATA'; }).length;
+            renderCatalog();
+        }
+
+        function saveInvoice() {
+            var num = (invoices.length + 1) + "/2026";
+            var cli_name = document.getElementById('inv-client').value;
+            var cli = contacts.find(function(c){ return c.nome === cli_name; });
+            var dsc = document.getElementById('inv-desc').value;
+            var net = parseFloat(document.getElementById('inv-net').value) || 0;
+            var vat = parseInt(document.getElementById('inv-vat').value) || 0;
+            var g = parseFloat(document.getElementById('inv-gross').value) || 0;
+            var rit = document.getElementById('inv-ritenuta').checked;
+            if(!cli || !net) return alert("Dati insufficienti! Seleziona un cliente valido.");
+
+            var totalPay = rit ? (g - (net * 0.20)) : g;
+
+            invoices.push({
+                num: num, client: cli, desc: dsc, netto: net, iva: vat, lordo: g, 
+                ritenuta: rit, total: totalPay, status: 'DA INCASSARE', date: new Date().toLocaleDateString()
+            });
+            localStorage.setItem('oracle_invoices', JSON.stringify(invoices));
+            renderInvoices(); markMod(); alert("FATTURA ARCHIVIATA CON SUCCESSO!");
+        }
+
+        function toggleInvoice(idx) {
+            invoices[idx].status = invoices[idx].status === 'INCASSATA' ? 'DA INCASSARE' : 'INCASSATA';
+            localStorage.setItem('oracle_invoices', JSON.stringify(invoices)); renderInvoices();
+        }
+        function deleteInvoice(idx) { if(confirm("Eliminare definitivamente?")) { invoices.splice(idx,1); localStorage.setItem('oracle_invoices', JSON.stringify(invoices)); renderInvoices(); } }
+
+        function printInvoice(idx) {
+            var inv = invoices[idx];
+            document.getElementById('p-num').innerText = "FATTURA NUMERO: " + inv.num;
+            document.getElementById('p-date').innerText = "Data Emissione: " + inv.date;
+            document.getElementById('p-biz').innerText = bizConfig.name + "\n" + bizConfig.piva;
+            document.getElementById('p-client').innerHTML = "<b>" + inv.client.nome + "</b><br>" + (inv.client.addr || "") + "<br>P.IVA: " + (inv.client.piva || "") + "<br>SDI: " + (inv.client.sdi || "");
+            
+            document.getElementById('p-body').innerHTML = '<tr><td style="padding:15px; border-bottom:1px solid #eee;">'+inv.desc+'</td>'+
+                '<td style="padding:15px; border-bottom:1px solid #eee; text-align:right;">'+inv.netto.toFixed(2)+'€</td>'+
+                '<td style="padding:15px; border-bottom:1px solid #eee; text-align:right;">'+inv.iva+'%</td>'+
+                '<td style="padding:15px; border-bottom:1px solid #eee; text-align:right;">'+inv.lordo.toFixed(2)+'€</td></tr>';
+            
+            var tBox = document.getElementById('p-totals-box');
+            tBox.innerHTML = '<div>Imponibile: '+inv.netto.toFixed(2)+'€</div><div>IVA ('+inv.iva+'%): '+(inv.lordo-inv.netto).toFixed(2)+'€</div>';
+            if(inv.ritenuta) tBox.innerHTML += '<div style="color:#ff4d4d;">Ritenuta d\'Acconto (20%): -'+(inv.netto*0.2).toFixed(2)+'€</div>';
+            
+            document.getElementById('p-total').innerText = "TOTALE A PAGARE: " + inv.total.toFixed(2) + " €";
+            document.getElementById('print-logo').src = bizConfig.logo || "";
+            
+            var pr = document.getElementById('print-invoice');
+            pr.style.display = 'block'; window.print(); pr.style.display = 'none';
+        }
+
+        function exportXML() {
+            if(invoices.length === 0) return alert("Nessuna fattura da esportare!");
+            var inv = invoices[invoices.length - 1];
+            var xml = '<?xml version="1.0" encoding="UTF-8"?><FatturaElettronica><FatturaElettronicaHeader><CedentePrestatore><DatiAnagrafici><Anagrafica><Denominazione>'+bizConfig.name+'</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore></FatturaElettronicaHeader><FatturaElettronicaBody><DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>'+inv.date+'</Data><Numero>'+inv.num+'</Numero></DatiGeneraliDocumento></DatiGenerali></FatturaElettronicaBody></FatturaElettronica>';
+            var b = new Blob([xml], {type:'text/xml'});
+            var u = URL.createObjectURL(b);
+            var a = document.createElement('a'); a.href=u; a.download='fattura_'+inv.num.replace('/','_')+'.xml'; a.click();
+        }
+
+        function importXML(input) {
+            var files = input.files;
+            if(!files.length) return;
+            
+            var processed = 0;
+            Array.from(files).forEach(function(file) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        var parser = new DOMParser();
+                        var xml = parser.parseFromString(e.target.result, "text/xml");
+                        
+                        var ced = xml.getElementsByTagName("CedentePrestatore")[0];
+                        var ces = xml.getElementsByTagName("CessionarioCommittente")[0];
+                        var gen = xml.getElementsByTagName("DatiGeneraliDocumento")[0];
+                        var rip = xml.getElementsByTagName("DatiRiepilogo")[0];
+
+                        if(!ced || !ces || !gen) return;
+
+                        var s_name = ced.getElementsByTagName("Denominazione")[0]?.textContent || (ced.getElementsByTagName("Cognome")[0]?.textContent + " " + ced.getElementsByTagName("Nome")[0]?.textContent);
+                        var b_name = ces.getElementsByTagName("Denominazione")[0]?.textContent || (ces.getElementsByTagName("Cognome")[0]?.textContent + " " + ces.getElementsByTagName("Nome")[0]?.textContent);
+                        var num = gen.getElementsByTagName("Numero")[0]?.textContent || "XML-" + Date.now();
+                        var date = gen.getElementsByTagName("Data")[0]?.textContent || "";
+                        var net = parseFloat(rip.getElementsByTagName("ImponibileImporto")[0]?.textContent || 0);
+                        var tax = parseFloat(rip.getElementsByTagName("Imposta")[0]?.textContent || 0);
+                        var tot = net + tax;
+
+                        var isPassive = true;
+                        var cedPiva = ced.getElementsByTagName("IdCodice")[0]?.textContent;
+                        if(bizConfig.piva && cedPiva === bizConfig.piva) isPassive = false;
+
+                        if(isPassive) {
+                            if(!purchases.find(p => p.num === num && p.vendor === s_name)) {
+                                purchases.push({num:num, vendor:s_name, total:tot, date:date, status:'DA PAGARE'});
+                                localStorage.setItem('oracle_purchases', JSON.stringify(purchases));
+                                if(!contacts.find(c => c.nome === s_name)) {
+                                    contacts.push({nome:s_name, piva:cedPiva, addr: "", sdi: ""});
+                                    localStorage.setItem('oracle_contacts', JSON.stringify(contacts));
+                                }
+                            }
+                        } else {
+                            if(!invoices.find(i => i.num === num)) {
+                                invoices.push({num:num, client:{nome:b_name}, netto:net, iva:0, lordo:tot, total:tot, date:date, status:'INCASSATA', desc:'IMPORT XML'});
+                                localStorage.setItem('oracle_invoices', JSON.stringify(invoices));
+                            }
+                        }
+                    } catch(err) { console.error("XML Error:", err); }
+
+                    processed++;
+                    if(processed === files.length) {
+                        alert("Ponte Fiscale: " + processed + " Doc. Sincronizzati!");
+                        renderInvoices(); renderContacts(); renderRadar(); markMod();
+                    }
+                };
+                reader.readAsText(file);
+            });
+        }
+
+        function renderRadar() {
+            var r = document.getElementById('radar-alerts');
+            var dp = document.getElementById('diag-purchases');
+            if(!r || !dp) return;
+            var pending = (purchases || []).filter(p => p.status !== 'PAGATA');
+            dp.innerText = pending.length;
+            r.innerHTML = "";
+            pending.forEach(p => {
+                r.innerHTML += '<div style="color:#ff4d4d; border-bottom:1px solid #222; padding:4px; font-size:0.6rem;">🚩 '+p.vendor.substring(0,18)+'... - '+p.total.toFixed(2)+'€</div>';
+            });
+            if(document.getElementById('diag-invoices')) document.getElementById('diag-invoices').innerText = (invoices || []).filter(i => i.status !== 'INCASSATA').length;
+            
+            drawDonut();
+        }
+
+        function drawDonut() {
+            var sales = invoices.reduce((acc, i) => acc + i.total, 0);
+            var costs = purchases.reduce((acc, p) => acc + p.total, 0);
+            var tot = sales + costs || 1;
+            var sPerc = (sales / tot) * 360;
+            
+            var c = document.getElementById('donut-container');
+            if(!c) return;
+            c.innerHTML = `
+                <svg width="100" height="100" viewBox="0 0 42 42">
+                    <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#222" stroke-width="5"></circle>
+                    <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="var(--brand)" stroke-width="5" stroke-dasharray="${(sales/tot)*100} ${(costs/tot)*100}" stroke-dashoffset="25"></circle>
+                    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="0.4rem">${sales.toFixed(0)}€</text>
+                </svg>
+            `;
+        }
+
+        function handleLogo(input) {
+            var file = input.files[0];
+            if(!file) return;
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                var base64 = e.target.result;
+                bizConfig.logo = base64;
+                saveLogoPreview();
+                renderLogoPreviews();
+                // If in setup, update preview
+                var lp = document.getElementById('logo-preview');
+                if(lp) lp.innerHTML = `<img src="${base64}" style="width:100%; height:100%; object-fit:cover;">`;
+            }
+            reader.readAsDataURL(file);
+        }
+
+        function renderLogoPreviews() {
+            var l = bizConfig.logo;
+            if(!l) return;
+            var homeTarget = document.getElementById('home-logo-target');
+            if(homeTarget) homeTarget.innerHTML = `<img src="${l}" style="width:100%; height:100%; object-fit:contain; border-radius:15px; box-shadow:0 0 30px rgba(30,133,94,0.3);">`;
+            
+            var pinL = document.getElementById('v-pin');
+            if(pinL) {
+                var container = pinL.querySelector('.home-logo');
+                if(container) container.innerHTML = `<img src="${l}" style="width:100%; height:100%; object-fit:contain; border-radius:15px;">`;
+            }
+            
+            var liveL = document.getElementById('logo-live');
+            if(liveL) liveL.src = l;
+            var printL = document.getElementById('print-logo');
+            if(printL) printL.src = l;
+        }
+
+        function saveLogoPreview() {
+            localStorage.setItem(currentProfile + "_biz_config", JSON.stringify(bizConfig));
+        }
+
+        window.onload = function() { 
+            goTab('diag'); // Default
+            if(bizConfig.logo) renderLogoPreviews();
+            // RIMOZIONE SPLASH SCREEN DOPO 2 SECONDI
+            setTimeout(function() { if(document.getElementById('splash')) document.getElementById('splash').style.display='none'; }, 2000);
+            
+            // REGISTRAZIONE PWA ENGINE (OFFLINE) & FORCE UPDATE
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('sw.js?v=3').then(function(reg) {
+                    reg.update();
+                    document.getElementById('sw-status').innerText = "OFFLINE FORTEZZA: ATTIVA";
+                    document.getElementById('sw-status').style.color = "#28a745";
+                    console.log('Oracolo Pro: Fortezza Standalone Attiva!');
+                }).catch(function(err) {
+                    document.getElementById('sw-status').innerText = "OFFLINE: ATTIVAZIONE IN CORSO...";
+                });
+            }
+        };
+    </script>
+</body>
+</html>
